@@ -5,8 +5,8 @@
 > **projection probabiliste** et d'un **conseiller éditorial**.
 > Réalisé dans le cadre du test technique freelance **Dev IA — S'investir**.
 
-- 🔗 **Démo en ligne :** _https://<à-compléter>.vercel.app_
-- 🧩 **Version intégrable :** `…/embed?coin=bitcoin&amount=100&freq=monthly&from=2022-01-01&to=2026-06-01`
+- 🔗 **Démo en ligne : https://sinvestir-orcin.vercel.app**
+- 🧩 **Version intégrable :** `https://sinvestir-orcin.vercel.app/embed?coin=bitcoin&amount=100&freq=monthly&from=2022-01-01&to=2026-06-01`
 
 ---
 
