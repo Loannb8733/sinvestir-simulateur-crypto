@@ -108,9 +108,12 @@ export default function Simulator({ initialState, embedded = false }: Props) {
         <SimulatorForm state={state} onChange={update} onSubmit={() => run(state)} onPreset={onPreset} loading={loading} />
 
         <div className="min-w-0 space-y-5">
-          <div className="flex items-center gap-3">
-            <span className="h-6 w-1 rounded-full bg-primary" />
-            <h2 className="text-xl font-semibold">Vos résultats</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="h-6 w-1 rounded-full bg-primary" />
+              <h2 className="text-xl font-semibold">Vos résultats</h2>
+            </div>
+            {output && !loading && !embedded && <ShareBar state={lastRun} />}
           </div>
 
           {loading && (
@@ -141,7 +144,6 @@ export default function Simulator({ initialState, embedded = false }: Props) {
           >
             <SimulationChart data={output.chartData} boundaryDate={output.projectionStartDate} />
             <AiInsight insight={output.insight} facts={output.facts} />
-            {!embedded && <ShareBar state={lastRun} />}
           </motion.div>
         )}
       </AnimatePresence>
