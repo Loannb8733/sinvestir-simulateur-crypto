@@ -7,6 +7,7 @@ import { formatEUR, formatSignedEUR, formatSignedPct } from "@/lib/format";
 
 const SOURCE_LABEL: Record<PriceSource, string> = {
   supabase: "cache Supabase",
+  binance: "Binance (live)",
   coingecko: "CoinGecko (live)",
   fixtures: "données de démo",
   memory: "cache mémoire",

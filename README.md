@@ -101,12 +101,17 @@ planter.
 ```
 ┌─ 1. Cache mémoire (TTL 1 h) ──────────── réponse instantanée
 │        ↓ miss
-├─ 2. Supabase (price_history) ─────────── cache persistant (paginé)
+├─ 2. Supabase (price_history) ─────────── cache persistant réel (paginé)
 │        ↓ absent / erreur
-├─ 3. CoinGecko API ────────────────────── source réelle + write-through Supabase
-│        ↓ indisponible / quota (429)
-└─ 4. Fixtures locales (BTC/ETH) ───────── filet de sécurité hors-ligne
+├─ 3. Binance (BTCEUR / ETHEUR) ────────── VRAIE source EUR, gratuite, depuis 2020 + write-through
+│        ↓ pair absente / indisponible
+├─ 4. CoinGecko API ────────────────────── autres actifs (gratuit : 365 j max)
+│        ↓ indisponible / quota
+└─ 5. Fixtures locales (BTC/ETH) ───────── filet de sécurité hors-ligne (approximatif)
 ```
+
+> **Données réelles** : BTC/ETH proviennent de **Binance** (prix EUR réels, historique
+> depuis 2020), mis en cache dans Supabase. Les fixtures ne servent qu'en ultime secours.
 
 > **Prouvé en conditions réelles** : CoinGecko rate-limité (HTTP 429) en local →
 > l'application a basculé sur les fixtures **sans un seul crash**. *Connecté, mais

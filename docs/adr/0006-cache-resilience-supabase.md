@@ -19,11 +19,14 @@ Le service [`priceService.ts`](../../src/lib/services/priceService.ts) tente, da
 
 1. **Cache in-memory** (module-level, TTL 1 h) — réponse instantanée.
 2. **Supabase** (`price_history`) — *si* les variables d'env sont présentes et la
-   requête réussit, sinon on passe au niveau suivant **sans planter**.
-3. **CoinGecko API** — `/coins/{id}/market_chart/range` (EUR, journalier), puis
-   **write-through** best-effort vers Supabase + in-memory.
-4. **Fixtures locales** (BTC/ETH, cf. `src/lib/data/fixtures/`) — filet de sécurité
-   hors-ligne, toujours disponible.
+   requête réussit, sinon on passe au niveau suivant **sans planter** (lecture paginée).
+3. **Binance API** (`/api/v3/klines`, paires `BTCEUR`/`ETHEUR`) — **vraie source EUR,
+   gratuite, sans clé, historique profond** (depuis 2020) ; puis **write-through**
+   best-effort vers Supabase + in-memory.
+4. **CoinGecko API** — pour d'autres actifs (⚠️ le tier gratuit limite l'historique
+   à 365 j) ; write-through également.
+5. **Fixtures locales** (BTC/ETH, cf. `src/lib/data/fixtures/`) — filet de sécurité
+   hors-ligne, toujours disponible (données *approximatives*, jamais en première ligne).
 
 > Principe : **connecté mais indestructible**. Chaque niveau est encapsulé dans un
 > `try/catch` ; une erreur fait *dégrader*, jamais échouer.

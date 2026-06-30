@@ -104,7 +104,7 @@ export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loa
           <FieldLabel>Début</FieldLabel>
           <input
             type="date"
-            min="2015-01-01"
+            min="2020-01-03"
             max={state.to}
             className="field"
             value={state.from}

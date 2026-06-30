@@ -15,7 +15,7 @@ import type { PricePoint } from "@/lib/math/dcaEngine";
 import { getSupabaseClient } from "@/lib/supabase";
 import { getFixtureSeries } from "@/lib/data/fixtures";
 
-export type PriceSource = "supabase" | "coingecko" | "fixtures" | "memory";
+export type PriceSource = "supabase" | "binance" | "coingecko" | "fixtures" | "memory";
 
 export interface PriceQuery {
   coinId: string;
@@ -112,6 +112,47 @@ async function writeThroughSupabase(coinId: string, prices: PricePoint[]): Promi
   }
 }
 
+// --- Niveau 2.5 : Binance (vraie source EUR, gratuite, historique profond) ---
+
+const BINANCE_SYMBOLS: Record<string, string> = {
+  bitcoin: "BTCEUR",
+  ethereum: "ETHEUR",
+};
+
+async function fromBinance(q: PriceQuery): Promise<PricePoint[] | null> {
+  const symbol = BINANCE_SYMBOLS[q.coinId.toLowerCase()];
+  if (!symbol) return null;
+  try {
+    const endMs = Date.parse(`${q.to}T23:59:59Z`);
+    let cursor = Date.parse(`${q.from}T00:00:00Z`);
+    const byDate = new Map<string, number>();
+    // Klines journalières, paginées (limite 1000/req).
+    for (let page = 0; page < 25; page++) {
+      const url = new URL("https://api.binance.com/api/v3/klines");
+      url.searchParams.set("symbol", symbol);
+      url.searchParams.set("interval", "1d");
+      url.searchParams.set("startTime", String(cursor));
+      url.searchParams.set("endTime", String(endMs));
+      url.searchParams.set("limit", "1000");
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+      if (!res.ok) break;
+      const rows = (await res.json()) as [number, string, string, string, string][];
+      if (!Array.isArray(rows) || rows.length === 0) break;
+      for (const k of rows) {
+        // k[0] = openTime (ms), k[4] = close.
+        byDate.set(new Date(k[0]).toISOString().slice(0, 10), round2(Number(k[4])));
+      }
+      const nextCursor = rows[rows.length - 1][0] + 86_400_000;
+      if (rows.length < 1000 || nextCursor > endMs) break;
+      cursor = nextCursor;
+    }
+    if (byDate.size === 0) return null;
+    return [...byDate.entries()].map(([date, price]) => ({ date, price })).sort(byDateAsc);
+  } catch {
+    return null;
+  }
+}
+
 // --- Niveau 3 : CoinGecko -------------------------------------------------
 
 async function fromCoinGecko(q: PriceQuery): Promise<PricePoint[] | null> {
@@ -169,7 +210,15 @@ export async function getPriceHistory(q: PriceQuery): Promise<PriceSeries> {
     return { coinId: q.coinId, source: "supabase", prices: sb };
   }
 
-  // 3. CoinGecko (+ write-through)
+  // 3. Binance (vraie source EUR, gratuite, profonde — BTC/ETH) + write-through
+  const bn = await fromBinance(q);
+  if (bn && bn.length > 0) {
+    void writeThroughSupabase(q.coinId, bn);
+    memory.set(key, { at: Date.now(), source: "binance", prices: bn });
+    return { coinId: q.coinId, source: "binance", prices: bn };
+  }
+
+  // 4. CoinGecko (autres actifs ; limité à 365 j en gratuit) + write-through
   const cg = await fromCoinGecko(q);
   if (cg && cg.length > 0) {
     void writeThroughSupabase(q.coinId, cg);

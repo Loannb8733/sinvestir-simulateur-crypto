@@ -13,19 +13,9 @@ export interface Coin {
 export const COINS: Coin[] = [
   { id: "bitcoin", symbol: "BTC", name: "Bitcoin", hasFixture: true },
   { id: "ethereum", symbol: "ETH", name: "Ethereum", hasFixture: true },
-  { id: "solana", symbol: "SOL", name: "Solana" },
-  { id: "binancecoin", symbol: "BNB", name: "BNB" },
-  { id: "ripple", symbol: "XRP", name: "XRP" },
-  { id: "cardano", symbol: "ADA", name: "Cardano" },
-  { id: "dogecoin", symbol: "DOGE", name: "Dogecoin" },
-  { id: "polkadot", symbol: "DOT", name: "Polkadot" },
-  { id: "chainlink", symbol: "LINK", name: "Chainlink" },
-  { id: "litecoin", symbol: "LTC", name: "Litecoin" },
-  { id: "avalanche-2", symbol: "AVAX", name: "Avalanche" },
-  { id: "tron", symbol: "TRX", name: "TRON" },
-  { id: "stellar", symbol: "XLM", name: "Stellar" },
-  { id: "uniswap", symbol: "UNI", name: "Uniswap" },
-  { id: "cosmos", symbol: "ATOM", name: "Cosmos" },
+  // Périmètre volontairement limité à BTC/ETH : seuls actifs avec un historique
+  // multi-années garanti (cache Supabase). L'archi supporte toute crypto dès qu'une
+  // source de prix profonde est branchée (CoinGecko payant, Binance, CryptoCompare…).
 ];
 
 export function getCoin(id: string): Coin | undefined {
