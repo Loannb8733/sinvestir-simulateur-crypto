@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Design tokens S'investir — extraits du bundle de prod (cf. ADR-0005).       */
-/* Tailwind v4 : ce bloc @theme génère les utilitaires (bg-primary, text-gold…) */
+/* Design tokens S'investir — alignés sur les simulateurs réels (cf. ADR-0005). */
 /* -------------------------------------------------------------------------- */
 @theme {
   --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
@@ -14,22 +13,22 @@
 
   /* Texte & bordures */
   --color-foreground: #ffffff;
-  --color-foreground-muted: #9ca3af;
-  --color-border: #1e293b;
+  --color-foreground-muted: #8493bd; /* bleu-ardoise (≠ gris neutre) */
+  --color-border: #1c2741;
 
   /* Accent primaire — azur S'investir */
   --color-primary: #1098f7;
   --color-primary-deep: #0049c6;
 
-  /* Or — signature premium */
+  /* Or — intérêts / accents premium */
   --color-gold: #f8d047;
   --color-gold-deep: #d6aa00;
   --color-gold-light: #ffea8f;
 
   /* Sémantique financière */
-  --color-gain: #11d05a;
-  --color-loss: #ff0500;
-  --color-warning: #ff7300;
+  --color-gain: #34d27b;
+  --color-loss: #ff4d4f;
+  --color-orange: #f97316;
 }
 
 @layer base {
@@ -37,25 +36,92 @@
     color-scheme: dark;
   }
   body {
-    background-color: var(--color-background);
+    background:
+      radial-gradient(110% 70% at 82% -8%, rgba(20, 90, 200, 0.16), transparent 60%),
+      radial-gradient(90% 60% at 8% 108%, rgba(16, 45, 95, 0.18), transparent 60%),
+      var(--color-background);
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
 }
 
 /* -------------------------------------------------------------------------- */
-/* Utilitaires signature                                                       */
+/* Composants signature                                                        */
 /* -------------------------------------------------------------------------- */
 
-/* Carte glassmorphique : slate translucide + flou (cf. .card du site source). */
+/* Carte sombre (cartes de résultats S'investir) */
+.card,
 .glass {
-  background-color: rgb(15 23 42 / 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(180deg, rgba(22, 30, 50, 0.55), rgba(12, 18, 32, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
 }
 
-/* Texte en dégradé doré — titres premium. */
+/* Champ souligné : valeur + unité à droite (pas de boîte) */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  padding: 0.45rem 0;
+  color: #fff;
+  font-size: 1.15rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field:focus {
+  border-bottom-color: var(--color-primary);
+}
+.field::placeholder {
+  color: var(--color-foreground-muted);
+}
+/* Menu déroulant natif des <select> : fond sombre + texte blanc (sinon blanc/blanc). */
+.field option {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+/* Bouton principal — pilule bleu dégradé */
+.btn-primary {
+  background: linear-gradient(180deg, #3a93f2 0%, #1559c9 100%);
+  color: #fff;
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px -6px rgba(21, 89, 201, 0.6);
+  transition: filter 0.15s;
+}
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+}
+
+/* Bouton secondaire — pilule blanche */
+.btn-secondary {
+  background: #ffffff;
+  color: #0a0f1a;
+  border-radius: 9999px;
+  transition: filter 0.15s;
+}
+.btn-secondary:hover {
+  filter: brightness(0.95);
+}
+
+/* Badge d'icône circulaire à anneau */
+.icon-badge {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 35%, rgba(40, 62, 108, 0.55), rgba(10, 16, 30, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.025);
+  color: #fff;
+}
+
+/* Titre en dégradé doré (bloc insight premium) */
 .text-gold-gradient {
   background-image: linear-gradient(
     85deg,
@@ -64,13 +130,4 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-/* Fond doré — CTA / bandeaux premium. */
-.bg-golden {
-  background-image: linear-gradient(
-    80deg,
-    #d6aa00, #e4c031 22%, #eccc4d 33%, #f6dc70 43%, #ffea8f 45%,
-    #efd158 50%, #e7c53d 53%, #e8ba05 66%, #efd158 78%, #ffea8f 81%, #d6aa00 99%
-  );
 }

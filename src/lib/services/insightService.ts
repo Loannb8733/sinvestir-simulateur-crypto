@@ -14,6 +14,7 @@ import {
   type BacktestResult,
   type BacktestPoint,
   type PricePoint,
+  type Frequency,
 } from "@/lib/math/dcaEngine";
 import { estimateParameters } from "@/lib/math/monteCarlo";
 import { formatEUR, formatSignedEUR, formatSignedPct, formatPct } from "@/lib/format";
@@ -35,6 +36,25 @@ export interface Insight {
     annualVolPct: number;
     dcaVsLump?: { dcaPct: number; lumpPct: number; deltaPct: number; dcaWins: boolean };
   };
+}
+
+/**
+ * Faits chiffrés (déjà calculés) transmis à un éventuel LLM pour qu'il *rédige*
+ * — sans jamais inventer de chiffre. Cf. ADR-0007.
+ */
+export interface InsightFacts {
+  coinLabel: string;
+  frequency: Frequency;
+  contributionsCount: number;
+  totalInvested: number;
+  finalValue: number;
+  absoluteReturn: number;
+  percentReturn: number;
+  averageEntryPrice: number;
+  maxDrawdownPct: number;
+  annualVolPct: number;
+  dcaVsLump?: { dcaPct: number; lumpPct: number; deltaPct: number; dcaWins: boolean };
+  verdict: "gain" | "loss" | "neutral";
 }
 
 /** Pire repli pic→creux de la valeur du portefeuille (fraction négative). */

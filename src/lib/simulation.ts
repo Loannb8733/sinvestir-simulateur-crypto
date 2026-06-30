@@ -6,7 +6,7 @@
  */
 import { runBacktest, type BacktestResult, type PricePoint } from "@/lib/math/dcaEngine";
 import { projectMonteCarlo } from "@/lib/math/monteCarlo";
-import { generateInsight, type Insight } from "@/lib/services/insightService";
+import { generateInsight, type Insight, type InsightFacts } from "@/lib/services/insightService";
 import { coinLabel } from "@/lib/data/coins";
 import type { SimState } from "@/lib/share";
 
@@ -22,6 +22,8 @@ export interface SimulationOutput {
   result: BacktestResult;
   chartData: ChartPoint[];
   insight: Insight;
+  /** Faits chiffrés pour l'insight génératif optionnel (cf. ADR-0007). */
+  facts: InsightFacts;
   /** Date de bascule historique → projection. */
   projectionStartDate: string;
 }
@@ -99,12 +101,24 @@ export function runSimulation(state: SimState, prices: PricePoint[]): Simulation
   const chartData = [...hist, ...proj];
   const projectionStartDate = result.timeline.at(-1)?.date ?? state.to;
 
-  const insight = generateInsight({
-    coinLabel: coinLabel(state.coinId),
-    prices: windowPrices,
-    input,
-    result,
-  });
+  const label = coinLabel(state.coinId);
+  const insight = generateInsight({ coinLabel: label, prices: windowPrices, input, result });
 
-  return { result, chartData, insight, projectionStartDate };
+  // Faits transmis au LLM (qui rédige, sans jamais recalculer).
+  const facts: InsightFacts = {
+    coinLabel: label,
+    frequency: state.frequency,
+    contributionsCount: result.contributionsCount,
+    totalInvested: result.totalInvested,
+    finalValue: result.finalValue,
+    absoluteReturn: result.absoluteReturn,
+    percentReturn: result.percentReturn,
+    averageEntryPrice: result.averageEntryPrice,
+    maxDrawdownPct: insight.stats.maxDrawdownPct,
+    annualVolPct: insight.stats.annualVolPct,
+    dcaVsLump: insight.stats.dcaVsLump,
+    verdict: insight.verdict,
+  };
+
+  return { result, chartData, insight, facts, projectionStartDate };
 }

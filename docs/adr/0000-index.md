@@ -24,6 +24,7 @@ atomique, datée et liée. Format Obsidian-friendly (frontmatter + `[[wikilinks]
 - [[0004-cone-monte-carlo]] — Différenciateur : projection probabiliste (Monte Carlo)
 - [[0005-design-system-sinvestir]] — Design system (tokens extraits du bundle de prod)
 - [[0006-cache-resilience-supabase]] — Cache hybride résilient (Supabase + CoinGecko + fixtures)
+- [[0007-insight-generatif-groq]] — Insight génératif optionnel (Groq par défaut, fallback déterministe)
 
 ## Principe directeur
 > Un candidat livre un *calcul*. Nous livrons un **outil de décision** : honnête

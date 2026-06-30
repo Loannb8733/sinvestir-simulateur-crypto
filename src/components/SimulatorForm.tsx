@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import type { Frequency } from "@/lib/math/dcaEngine";
 import type { SimState } from "@/lib/share";
 import { COINS } from "@/lib/data/coins";
@@ -25,9 +27,11 @@ interface Props {
   loading: boolean;
 }
 
-const FIELD =
-  "w-full rounded-lg border border-border bg-surface/60 px-3 py-2.5 text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/30";
-const LABEL = "mb-1.5 block text-xs font-medium uppercase tracking-wide text-foreground-muted";
+function FieldLabel({ children }: { children: ReactNode }) {
+  return (
+    <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-foreground-muted">{children}</span>
+  );
+}
 
 export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loading }: Props) {
   return (
@@ -36,70 +40,95 @@ export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loa
         e.preventDefault();
         onSubmit();
       }}
-      className="glass h-fit rounded-2xl p-5 sm:p-6"
+      className="space-y-6"
     >
-      <h2 className="mb-5 text-lg font-semibold text-foreground">Paramètres</h2>
-
-      <div className="space-y-4">
-        <div>
-          <label className={LABEL} htmlFor="coin">Cryptomonnaie</label>
-          <select id="coin" className={FIELD} value={state.coinId} onChange={(e) => onChange({ coinId: e.target.value })}>
+      {/* Cryptomonnaie (select souligné) */}
+      <label className="block">
+        <FieldLabel>Cryptomonnaie</FieldLabel>
+        <div className="relative">
+          <select
+            className="field appearance-none pr-7"
+            value={state.coinId}
+            onChange={(e) => onChange({ coinId: e.target.value })}
+          >
             {COINS.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name} ({c.symbol}){c.hasFixture ? " ✓" : ""}
               </option>
             ))}
           </select>
+          <ChevronDown size={16} className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-foreground-muted" />
         </div>
+      </label>
 
-        <div>
-          <label className={LABEL} htmlFor="amount">
-            Montant {state.frequency === "once" ? "(total)" : "(par versement)"}
-          </label>
-          <div className="relative">
-            <input
-              id="amount"
-              type="number"
-              min={1}
-              step={10}
-              className={`${FIELD} pr-9`}
-              value={state.amount}
-              onChange={(e) => onChange({ amount: Math.max(1, Number(e.target.value) || 0) })}
-            />
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-foreground-muted">€</span>
-          </div>
+      {/* Montant */}
+      <label className="block">
+        <FieldLabel>Montant {state.frequency === "once" ? "(total)" : "(par versement)"}</FieldLabel>
+        <div className="relative">
+          <input
+            type="number"
+            min={1}
+            step={10}
+            className="field pr-12"
+            value={state.amount}
+            onChange={(e) => onChange({ amount: Math.max(1, Number(e.target.value) || 0) })}
+          />
+          <span className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-sm text-foreground-muted">
+            EUR
+          </span>
         </div>
+      </label>
 
-        <div>
-          <label className={LABEL} htmlFor="freq">Fréquence</label>
-          <select id="freq" className={FIELD} value={state.frequency} onChange={(e) => onChange({ frequency: e.target.value as Frequency })}>
+      {/* Fréquence (select souligné) */}
+      <label className="block">
+        <FieldLabel>Fréquence des versements</FieldLabel>
+        <div className="relative">
+          <select
+            className="field appearance-none pr-7"
+            value={state.frequency}
+            onChange={(e) => onChange({ frequency: e.target.value as Frequency })}
+          >
             {FREQ_OPTIONS.map((f) => (
-              <option key={f.value} value={f.value}>{f.label}</option>
+              <option key={f.value} value={f.value}>
+                {f.label}
+              </option>
             ))}
           </select>
+          <ChevronDown size={16} className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-foreground-muted" />
         </div>
+      </label>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className={LABEL} htmlFor="from">Début</label>
-            <input id="from" type="date" min="2015-01-01" max={state.to} className={FIELD} value={state.from} onChange={(e) => onChange({ from: e.target.value })} />
-          </div>
-          <div>
-            <label className={LABEL} htmlFor="to">Fin</label>
-            <input id="to" type="date" min={state.from} max="2026-06-30" className={FIELD} value={state.to} onChange={(e) => onChange({ to: e.target.value })} />
-          </div>
-        </div>
+      {/* Dates */}
+      <div className="grid grid-cols-2 gap-4">
+        <label className="block">
+          <FieldLabel>Début</FieldLabel>
+          <input
+            type="date"
+            min="2015-01-01"
+            max={state.to}
+            className="field"
+            value={state.from}
+            onChange={(e) => onChange({ from: e.target.value })}
+          />
+        </label>
+        <label className="block">
+          <FieldLabel>Fin</FieldLabel>
+          <input
+            type="date"
+            min={state.from}
+            max="2026-06-30"
+            className="field"
+            value={state.to}
+            onChange={(e) => onChange({ to: e.target.value })}
+          />
+        </label>
       </div>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="bg-golden mt-6 w-full rounded-xl px-4 py-3 font-semibold text-[#0a0f1a] transition hover:brightness-105 disabled:opacity-60"
-      >
+      <button type="submit" disabled={loading} className="btn-primary w-full px-4 py-3 text-sm font-semibold">
         {loading ? "Calcul en cours…" : "Lancer la simulation"}
       </button>
 
-      <div className="mt-5">
+      <div>
         <p className="mb-2 text-xs text-foreground-muted">Exemples rapides</p>
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((p) => (
@@ -107,7 +136,7 @@ export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loa
               key={p.label}
               type="button"
               onClick={() => onPreset(p.state)}
-              className="rounded-full border border-border bg-surface/40 px-3 py-1.5 text-xs text-foreground-muted transition hover:border-primary hover:text-foreground"
+              className="rounded-full border border-border px-3 py-1.5 text-xs text-foreground-muted transition hover:border-primary hover:text-foreground"
             >
               {p.label}
             </button>
