@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* Design tokens S'investir — extraits du bundle de prod (cf. ADR-0005).       */
+/* Tailwind v4 : ce bloc @theme génère les utilitaires (bg-primary, text-gold…) */
+/* -------------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces — dark navy */
+  --color-background: #080c16;
+  --color-surface: #0f172a;
+  --color-surface-elevated: #00173f;
+
+  /* Texte & bordures */
+  --color-foreground: #ffffff;
+  --color-foreground-muted: #9ca3af;
+  --color-border: #1e293b;
+
+  /* Accent primaire — azur S'investir */
+  --color-primary: #1098f7;
+  --color-primary-deep: #0049c6;
+
+  /* Or — signature premium */
+  --color-gold: #f8d047;
+  --color-gold-deep: #d6aa00;
+  --color-gold-light: #ffea8f;
+
+  /* Sémantique financière */
+  --color-gain: #11d05a;
+  --color-loss: #ff0500;
+  --color-warning: #ff7300;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Utilitaires signature                                                       */
+/* -------------------------------------------------------------------------- */
+
+/* Carte glassmorphique : slate translucide + flou (cf. .card du site source). */
+.glass {
+  background-color: rgb(15 23 42 / 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+/* Texte en dégradé doré — titres premium. */
+.text-gold-gradient {
+  background-image: linear-gradient(
+    85deg,
+    #d6aa00, #e4c031, #eccc4d, #f6dc70, #ffea8f, #efd158, #e7c53d, #e2bd2b
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fond doré — CTA / bandeaux premium. */
+.bg-golden {
+  background-image: linear-gradient(
+    80deg,
+    #d6aa00, #e4c031 22%, #eccc4d 33%, #f6dc70 43%, #ffea8f 45%,
+    #efd158 50%, #e7c53d 53%, #e8ba05 66%, #efd158 78%, #ffea8f 81%, #d6aa00 99%
+  );
+}
