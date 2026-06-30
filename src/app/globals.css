@@ -81,6 +81,16 @@
   background-color: #0f172a;
   color: #ffffff;
 }
+/* Masque les flèches natives des inputs number (elles chevauchent le suffixe "EUR"). */
+.field::-webkit-outer-spin-button,
+.field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.field[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
 
 /* Bouton principal — pilule bleu dégradé */
 .btn-primary {

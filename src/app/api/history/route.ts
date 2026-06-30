@@ -8,6 +8,7 @@
  */
 import { NextResponse } from "next/server";
 import { getPriceHistory } from "@/lib/services/priceService";
+import { getCoin } from "@/lib/data/coins";
 
 // supabase-js + fetch → runtime Node.
 export const runtime = "nodejs";
@@ -28,9 +29,14 @@ export async function GET(request: Request): Promise<NextResponse> {
   }
   if (from > to) {
     return NextResponse.json(
-      { error: "`from` doit être antérieure ou égale à `to`." },
+      { error: "La date de début doit être antérieure ou égale à la date de fin." },
       { status: 400 },
     );
+  }
+  // Durcissement : on ne déclenche de requêtes externes / write-through que pour
+  // les actifs supportés (whitelist), pas pour un `coin` arbitraire.
+  if (!getCoin(coinId)) {
+    return NextResponse.json({ error: "Cryptomonnaie non supportée." }, { status: 400 });
   }
 
   try {

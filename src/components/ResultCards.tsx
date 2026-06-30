@@ -40,7 +40,7 @@ export default function ResultCards({ result, source, coinLabel }: Props) {
       <motion.div variants={item} className="card p-5">
         <p className="text-sm text-foreground-muted">Valeur finale</p>
         <p className="mt-1 text-3xl font-bold">
-          {formatEUR(result.finalValue)} <span className="text-sm font-medium text-foreground-muted">EUR</span>
+          {formatEUR(result.finalValue)}
         </p>
         <div className="mt-3 flex items-center justify-between text-sm">
           <span className="text-primary">

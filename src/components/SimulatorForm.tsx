@@ -36,6 +36,7 @@ function FieldLabel({ children }: { children: ReactNode }) {
 export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loading }: Props) {
   return (
     <form
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit();
@@ -68,7 +69,8 @@ export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loa
           <input
             type="number"
             min={1}
-            step={10}
+            step="any"
+            inputMode="numeric"
             className="field pr-12"
             value={state.amount}
             onChange={(e) => onChange({ amount: Math.max(1, Number(e.target.value) || 0) })}
