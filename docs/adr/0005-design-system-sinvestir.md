@@ -3,7 +3,7 @@ title: "ADR-0005 — Design system S'investir (tokens extraits du bundle de prod
 status: Accepted
 date: 2026-06-30
 tags: [sinvestir, test-technique, adr, design, tokens, tailwind, lexend]
-deciders: [Loann, Claude]
+deciders: [Loann]
 ---
 
 # ADR-0005 — Design system S'investir

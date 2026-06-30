@@ -3,7 +3,7 @@ title: "ADR-0001 — Stack Next.js pur (composant autonome)"
 status: Accepted
 date: 2026-06-30
 tags: [sinvestir, test-technique, adr, architecture, nextjs, vercel]
-deciders: [Loann, Claude]
+deciders: [Loann]
 ---
 
 # ADR-0001 — Stack Next.js pur (composant autonome)

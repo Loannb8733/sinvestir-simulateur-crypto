@@ -3,7 +3,7 @@ title: "ADR-0006 — Cache hybride résilient (Supabase + CoinGecko + fixtures)"
 status: Accepted
 date: 2026-06-30
 tags: [sinvestir, test-technique, adr, data, supabase, coingecko, resilience]
-deciders: [Loann, Claude]
+deciders: [Loann]
 ---
 
 # ADR-0006 — Cache hybride résilient

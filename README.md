@@ -69,7 +69,7 @@ Pourquoi **déterministe et local** plutôt qu'un appel LLM ?
 | **Reproductibilité** | totale (testée) | variable |
 
 C'est un **arbitrage d'ingénieur** : l'IA n'apporte de la valeur que là où elle
-en crée. Et l'architecture est **prête à brancher Claude** (route serverless
+en crée. Et l'architecture est **prête à brancher un LLM** (route serverless
 in-stack) le jour où une génération libre est souhaitée.
 
 ### 3. Les animations — *la couche produit*
@@ -181,7 +181,7 @@ Les variables ci-dessous ne font qu'**améliorer** (cache persistant, quotas API
 | `SUPABASE_SERVICE_ROLE_KEY` | clé serveur — **jamais exposée au client** |
 | `COINGECKO_API_KEY` | *(optionnel)* clé démo CoinGecko (quotas) |
 | `AI_API_KEY` | *(optionnel)* insight génératif — défaut **Groq** (gratuit). Absent → fallback déterministe |
-| `AI_BASE_URL` / `AI_MODEL` | *(optionnel)* fournisseur compatible OpenAI (Groq/Gemini/Claude) |
+| `AI_BASE_URL` / `AI_MODEL` | *(optionnel)* fournisseur compatible OpenAI (Groq/Gemini/OpenAI) |
 | `NEXT_PUBLIC_SITE_URL` | *(optionnel)* URL publique (résolution des images OG) |
 
 ### Supabase (optionnel)
@@ -231,7 +231,7 @@ IA/automation mappées sur la stack S'investir :
 - **Lead scoring** — chaque simulation (montant, horizon, profil) → **HubSpot via n8n** → séquences de nurturing.
 - **Agent d'analyse de patrimoine** — RAG sur la situation prospect (Supabase) → recommandation d'allocation.
 - **Dashboards de pilotage** — agrégation des simulations → **Google Sheets / Looker**.
-- **Conseiller LLM in-stack** — brancher **Claude** sur la route serverless pour une analyse générée (le moteur déterministe sert déjà de garde-fou et de fallback).
+- **Conseiller LLM in-stack** — brancher **un LLM premium** sur la route serverless pour une analyse générée (le moteur déterministe sert déjà de garde-fou et de fallback).
 
 ---
 

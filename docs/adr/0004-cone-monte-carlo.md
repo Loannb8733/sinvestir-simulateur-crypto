@@ -3,7 +3,7 @@ title: "ADR-0004 — Différenciateur : projection probabiliste (Monte Carlo)"
 status: Accepted
 date: 2026-06-30
 tags: [sinvestir, test-technique, adr, ia, data, monte-carlo, differenciateur]
-deciders: [Loann, Claude]
+deciders: [Loann]
 ---
 
 # ADR-0004 — Différenciateur : projection probabiliste (Monte Carlo)

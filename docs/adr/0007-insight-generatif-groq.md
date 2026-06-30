@@ -3,7 +3,7 @@ title: "ADR-0007 — Insight génératif optionnel (provider-agnostique, Groq pa
 status: Accepted
 date: 2026-06-30
 tags: [sinvestir, test-technique, adr, ia, llm, groq, resilience]
-deciders: [Loann, Claude]
+deciders: [Loann]
 ---
 
 # ADR-0007 — Insight génératif optionnel
@@ -27,7 +27,7 @@ Configurable par variables d'environnement :
 - `AI_BASE_URL` — défaut `https://api.groq.com/openai/v1`
 - `AI_MODEL` — défaut `llama-3.3-70b-versatile`
 
-→ Switchable **Groq ↔ Gemini ↔ Claude** sans toucher au code.
+→ Switchable **Groq ↔ Gemini ↔ OpenAI** sans toucher au code.
 
 ## Résilience
 Si `AI_API_KEY` est absente ou l'API échoue (quota, réseau), la route renvoie un
@@ -41,7 +41,7 @@ Si `AI_API_KEY` est absente ou l'API échoue (quota, réseau), la route renvoie 
 
 ## Alternatives
 - **xAI Grok** : payant. **Ollama local** : gratuit mais injoignable depuis Vercel.
-- **Claude** : meilleur alignement stack (S'investir utilise Claude Code) — branchable
+- **Fournisseurs premium** (OpenAI, Mistral) — branchables
   via les mêmes variables d'env le jour voulu.
 
 Lié à : [[0002-pas-de-runtime-python]], [[0006-cache-resilience-supabase]]

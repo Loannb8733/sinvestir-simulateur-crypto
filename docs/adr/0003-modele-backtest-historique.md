@@ -3,7 +3,7 @@ title: "ADR-0003 — Modèle = backtest historique (pas intérêts composés)"
 status: Accepted
 date: 2026-06-30
 tags: [sinvestir, test-technique, adr, metier, backtest, dca, coingecko]
-deciders: [Loann, Claude]
+deciders: [Loann]
 ---
 
 # ADR-0003 — Modèle = backtest historique (pas intérêts composés)
