@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { Frequency } from "@/lib/math/dcaEngine";
 import type { SimState } from "@/lib/share";
@@ -34,6 +35,14 @@ function FieldLabel({ children }: { children: ReactNode }) {
 }
 
 export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loading }: Props) {
+  // Texte brut du champ montant : autorise l'effacement / la saisie libre.
+  // (Sans ça, le clamp à 1 réinjecte « 1 » à chaque frappe et bloque l'édition.)
+  const [amountText, setAmountText] = useState(String(state.amount));
+  useEffect(() => {
+    // Resync uniquement si la valeur change de l'extérieur (preset), sans casser la frappe.
+    setAmountText((prev) => (Number(prev) === state.amount ? prev : String(state.amount)));
+  }, [state.amount]);
+
   return (
     <form
       noValidate
@@ -72,8 +81,16 @@ export default function SimulatorForm({ state, onChange, onSubmit, onPreset, loa
             step="any"
             inputMode="numeric"
             className="field pr-12"
-            value={state.amount}
-            onChange={(e) => onChange({ amount: Math.max(1, Number(e.target.value) || 0) })}
+            value={amountText}
+            onChange={(e) => {
+              const raw = e.target.value;
+              setAmountText(raw);
+              const n = Number(raw);
+              if (raw !== "" && Number.isFinite(n) && n > 0) onChange({ amount: n });
+            }}
+            onBlur={() => {
+              if (amountText === "" || !(Number(amountText) > 0)) setAmountText(String(state.amount));
+            }}
           />
           <span className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-sm text-foreground-muted">
             EUR
