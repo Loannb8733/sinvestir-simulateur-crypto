@@ -67,19 +67,29 @@ async function fromSupabase(q: PriceQuery): Promise<PricePoint[] | null> {
   const sb = getSupabaseClient();
   if (!sb) return null;
   try {
-    const { data, error } = await sb
-      .from("price_history")
-      .select("date, price")
-      .eq("coin_id", q.coinId.toLowerCase())
-      .eq("currency", "eur")
-      .gte("date", q.from)
-      .lte("date", q.to)
-      .order("date", { ascending: true });
-    if (error || !data) return null;
-    const prices = (data as Array<{ date: string; price: number | string }>).map((r) => ({
-      date: r.date,
-      price: Number(r.price),
-    }));
+    // PostgREST plafonne le nombre de lignes par requête (≈1000) → on pagine,
+    // sinon les longues plages (plusieurs années) seraient tronquées et le cache
+    // silencieusement ignoré.
+    const PAGE = 1000;
+    const prices: PricePoint[] = [];
+    for (let offset = 0; ; offset += PAGE) {
+      const { data, error } = await sb
+        .from("price_history")
+        .select("date, price")
+        .eq("coin_id", q.coinId.toLowerCase())
+        .eq("currency", "eur")
+        .gte("date", q.from)
+        .lte("date", q.to)
+        .order("date", { ascending: true })
+        .range(offset, offset + PAGE - 1);
+      if (error || !data) {
+        return offset > 0 && covers(prices, q.from, q.to) ? prices : null;
+      }
+      for (const r of data as Array<{ date: string; price: number | string }>) {
+        prices.push({ date: r.date, price: Number(r.price) });
+      }
+      if (data.length < PAGE) break;
+    }
     return covers(prices, q.from, q.to) ? prices : null;
   } catch {
     return null;

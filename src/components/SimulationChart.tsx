@@ -89,7 +89,7 @@ export default function SimulationChart({ data, boundaryDate }: Props) {
               x={boundaryDate}
               stroke="#475569"
               strokeDasharray="4 4"
-              label={{ value: "aujourd'hui", fill: "#9ca3af", fontSize: 10, position: "insideTopRight" }}
+              label={{ value: "fin de période", fill: "#9ca3af", fontSize: 10, position: "insideTopRight" }}
             />
             <Area dataKey="band" stroke="none" fill={GOLD} fillOpacity={0.16} isAnimationActive animationBegin={500} animationDuration={900} />
             <Line dataKey="p50" stroke={GOLD} strokeWidth={1.5} strokeDasharray="5 4" dot={false} isAnimationActive animationBegin={500} animationDuration={900} />

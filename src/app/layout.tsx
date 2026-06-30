@@ -9,10 +9,21 @@ const lexend = Lexend({
   display: "swap",
 });
 
+const TITLE = "Simulateur Crypto — S'investir";
+const DESCRIPTION =
+  "Simulez ce que votre investissement crypto aurait réellement rapporté, sur données de marché historiques. Un outil S'investir.";
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Simulateur Crypto — S'investir",
-  description:
-    "Simulez ce que votre investissement crypto aurait réellement rapporté, sur données de marché historiques. Un outil S'investir.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", locale: "fr_FR" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export default function RootLayout({

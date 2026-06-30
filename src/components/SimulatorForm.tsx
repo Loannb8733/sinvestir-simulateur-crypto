@@ -14,7 +14,7 @@ const FREQ_OPTIONS: { value: Frequency; label: string }[] = [
 const PRESETS: { label: string; state: SimState }[] = [
   { label: "100 €/mois · BTC", state: { coinId: "bitcoin", amount: 100, frequency: "monthly", from: "2022-01-01", to: "2026-06-01" } },
   { label: "1 000 € one-shot · ETH", state: { coinId: "ethereum", amount: 1000, frequency: "once", from: "2022-06-01", to: "2026-06-01" } },
-  { label: "50 €/sem · SOL", state: { coinId: "solana", amount: 50, frequency: "weekly", from: "2023-01-01", to: "2026-06-01" } },
+  { label: "50 €/sem · ETH", state: { coinId: "ethereum", amount: 50, frequency: "weekly", from: "2023-01-01", to: "2026-06-01" } },
 ];
 
 interface Props {

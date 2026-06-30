@@ -35,7 +35,10 @@ export default function Simulator({ initialState, embedded = false }: Props) {
         const res = await fetch(`/api/history?coin=${encodeURIComponent(s.coinId)}&from=${s.from}&to=${s.to}`);
         const data = (await res.json()) as { prices?: PricePoint[]; source?: PriceSource; error?: string };
         if (!res.ok || !data.prices || data.prices.length === 0) {
-          throw new Error(data.error ?? "Aucune donnée disponible pour cette période.");
+          throw new Error(
+            data.error ??
+              "Pas de données pour cette crypto en local — BTC et ETH fonctionnent hors-ligne ; les autres nécessitent CoinGecko (clé API en prod).",
+          );
         }
         const sim = runSimulation(s, data.prices);
         setOutput({ ...sim, source: data.source ?? "fixtures" });

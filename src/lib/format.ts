@@ -22,9 +22,10 @@ const eurCompact = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 1,
 });
 
-/** Montant EUR : sans décimales au-delà de 1000 €, sinon 2 décimales. */
+/** Montant EUR : entier ou ≥ 1000 € → sans décimales ; sinon 2 décimales. */
 export function formatEUR(n: number): string {
-  return (Math.abs(n) >= 1000 ? eur0 : eur2).format(n);
+  const whole = Math.abs(n) >= 1000 || Number.isInteger(n);
+  return (whole ? eur0 : eur2).format(n);
 }
 
 /** Prix unitaire : 2 décimales (≥ 1 €) ou jusqu'à 6 (micro-prix). */
